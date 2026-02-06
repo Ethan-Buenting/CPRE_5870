@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Webtalk v2020.1 (64-bit)
+# SW Build 2902540 on Wed May 27 19:54:35 MDT 2020
+# IP Build 2902112 on Wed May 27 22:43:36 MDT 2020
+# Start of session at: Fri Oct 10 18:10:48 2025
+# Process ID: 90086
+# Current directory: /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl
+# Command line: wbtcv -mode batch -source /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/xsim.dir/staged_mac_dut/webtalk/xsim_webtalk.tcl -notrace
+# Log file: /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/webtalk.log
+# Journal file: /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/webtalk.jou
+#-----------------------------------------------------------
+source /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/xsim.dir/staged_mac_dut/webtalk/xsim_webtalk.tcl -notrace

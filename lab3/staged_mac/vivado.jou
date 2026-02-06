@@ -1,0 +1,109 @@
+#-----------------------------------------------------------
+# Vivado v2020.1 (64-bit)
+# SW Build 2902540 on Wed May 27 19:54:35 MDT 2020
+# IP Build 2902112 on Wed May 27 22:43:36 MDT 2020
+# Start of session at: Fri Oct 10 13:07:35 2025
+# Process ID: 16246
+# Current directory: /home/ethanvc/5870/cpre_5870/lab3/staged_mac
+# Command line: vivado
+# Log file: /home/ethanvc/5870/cpre_5870/lab3/staged_mac/vivado.log
+# Journal file: /home/ethanvc/5870/cpre_5870/lab3/staged_mac/vivado.jou
+#-----------------------------------------------------------
+start_gui
+open_project /home/ethanvc/5870/cpre_5870/lab3/staged_mac/vivado/tc_staged_mac/tc_staged_mac.xpr
+update_compile_order -fileset sources_1
+reset_run impl_1
+launch_runs impl_1 -jobs 2
+wait_on_run impl_1
+open_run impl_1
+launch_simulation
+source tb_staged_mac.tcl
+add_bp {/home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/tb_staged_mac.vhd} 105
+remove_bps -file {/home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/tb_staged_mac.vhd} -line 105
+close_sim
+launch_simulation
+source tb_staged_mac.tcl
+close_sim
+launch_simulation
+launch_simulation
+source tb_staged_mac.tcl
+close_sim
+launch_simulation
+launch_simulation
+source tb_staged_mac.tcl
+close_sim
+launch_simulation
+source tb_staged_mac.tcl
+close_sim
+launch_simulation
+source tb_staged_mac.tcl
+close_sim
+launch_simulation
+launch_simulation
+source tb_staged_mac.tcl
+close_sim
+launch_simulation
+source tb_staged_mac.tcl
+close_sim
+launch_simulation
+source tb_staged_mac.tcl
+run all
+launch_simulation -scripts_only -file staged_mac_tb.do
+launch_simulation -scripts_only -file tb_staged_mac.vhd
+launch_simulation -help
+export_ip_user_files -of_objects  [get_files /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/tb_staged_mac.vhd] -no_script -reset -force -quiet
+remove_files  /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/tb_staged_mac.vhd
+export_ip_user_files -of_objects  [get_files /home/ethanvc/5870/cpre_5870/lab3/staged_mac/tb/do/tb_sim.do] -no_script -reset -force -quiet
+remove_files  -fileset sim_1 /home/ethanvc/5870/cpre_5870/lab3/staged_mac/tb/do/tb_sim.do
+relaunch_sim
+pwd
+xvhdl
+xvhdl -2008 hdl/staged_mac.vhd tb/do/staged_mac_tb.do
+set_property SOURCE_SET sources_1 [get_filesets sim_1]
+add_files -fileset sim_1 -norecurse /home/ethanvc/5870/cpre_5870/lab3/staged_mac/tb/tcl/staged_mac_tb.tcl
+export_ip_user_files -of_objects  [get_files /home/ethanvc/5870/cpre_5870/lab3/staged_mac/tb/do/staged_mac_tb.do] -no_script -reset -force -quiet
+remove_files  -fileset sim_1 /home/ethanvc/5870/cpre_5870/lab3/staged_mac/tb/do/staged_mac_tb.do
+export_ip_user_files -of_objects  [get_files /home/ethanvc/5870/cpre_5870/lab3/staged_mac/tb/do/staged_mac_tb.do] -no_script -reset -force -quiet
+remove_files  /home/ethanvc/5870/cpre_5870/lab3/staged_mac/tb/do/staged_mac_tb.do
+source staged_mac_tb.tcl
+pwd
+ls
+source tb/tcl/staged_mac_tb.tcl
+source staged_mac_tb.tcl
+ls
+cd hdl
+ls
+source staged_mac_tb.tcl
+ls
+source staged_mac_tb.tcl
+reset_run synth_1
+launch_runs synth_1 -jobs 2
+wait_on_run synth_1
+remove_files  -fileset sim_1 /home/ethanvc/5870/cpre_5870/lab3/staged_mac/tb/tcl/staged_mac_tb.tcl
+set_property SOURCE_SET sources_1 [get_filesets sim_1]
+add_files -fileset sim_1 -norecurse /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/staged_mac_tb.tcl
+launch_runs impl_1 -jobs 2
+wait_on_run impl_1
+refresh_design
+ls
+source staged_mac_tb.tcl
+create_bd_design -srcset sim_1 "design_1"
+update_compile_order -fileset sim_1
+export_ip_user_files -of_objects  [get_files /home/ethanvc/5870/cpre_5870/lab3/staged_mac/vivado/tc_staged_mac/tc_staged_mac.srcs/sim_1/bd/design_1/design_1.bd] -no_script -reset -force -quiet
+remove_files  -fileset sim_1 /home/ethanvc/5870/cpre_5870/lab3/staged_mac/vivado/tc_staged_mac/tc_staged_mac.srcs/sim_1/bd/design_1/design_1.bd
+set_property SOURCE_SET sources_1 [get_filesets sim_1]
+add_files -fileset sim_1 -norecurse /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/02_tb.tcl
+source 02_tb.tcl
+ls
+source 02_tb.tcl
+source 02_tb.tcl
+source 02_tb.tcl
+source 02_tb.tcl
+source 02_tb.tcl
+source 02_tb.tcl
+source 02_tb.tcl
+source 02_tb.tcl
+source 02_tb.tcl
+source 02_tb.tcl
+source 02_tb.tcl
+source 02_tb.tcl

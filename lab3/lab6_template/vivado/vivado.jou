@@ -1,0 +1,37 @@
+#-----------------------------------------------------------
+# Vivado v2020.1 (64-bit)
+# SW Build 2902540 on Wed May 27 19:54:35 MDT 2020
+# IP Build 2902112 on Wed May 27 22:43:36 MDT 2020
+# Start of session at: Mon Nov 10 12:24:00 2025
+# Process ID: 7925
+# Current directory: /home/ethanvc/5870/cpre_5870/lab3/lab6_template/vivado
+# Command line: vivado
+# Log file: /home/ethanvc/5870/cpre_5870/lab3/lab6_template/vivado/vivado.log
+# Journal file: /home/ethanvc/5870/cpre_5870/lab3/lab6_template/vivado/vivado.jou
+#-----------------------------------------------------------
+start_gui
+source lab6_template.tcl
+update_compile_order -fileset sources_1
+open_bd_design {/home/ethanvc/5870/cpre_5870/lab3/lab6_template/vivado/lab6_template/lab6_template.srcs/sources_1/bd/conv_accelerator_bd/conv_accelerator_bd.bd}
+open_bd_design {/home/ethanvc/5870/cpre_5870/lab3/lab6_template/vivado/lab6_template/lab6_template.srcs/sources_1/bd/conv_accelerator_bd/conv_accelerator_bd.bd}
+launch_simulation
+source conv_accelerator_tb.tcl
+close_sim
+close_project
+open_project /home/ethanvc/5870/cpre_5870/lab3/piped_mac/vivado/tc_piped_mac/tc_piped_mac.xpr
+update_compile_order -fileset sources_1
+add_files -norecurse /home/ethanvc/5870/cpre_5870/lab6_template/hdl/conv_mac.vhd
+update_compile_order -fileset sources_1
+set_property is_enabled false [get_files  /home/ethanvc/5870/cpre_5870/lab3/piped_mac/hdl/piped_mac.vhd]
+update_compile_order -fileset sources_1
+update_compile_order -fileset sources_1
+reset_run synth_1
+launch_runs synth_1 -jobs 2
+wait_on_run synth_1
+launch_runs impl_1 -jobs 2
+wait_on_run impl_1
+open_run impl_1
+report_timing_summary -delay_type min_max -report_unconstrained -check_timing_verbose -max_paths 10 -input_pins -routable_nets -name timing_1
+close_project
+open_project /home/ethanvc/5870/cpre_5870/lab3/lab6_template/vivado/lab6_template/lab6_template.xpr
+update_compile_order -fileset sources_1

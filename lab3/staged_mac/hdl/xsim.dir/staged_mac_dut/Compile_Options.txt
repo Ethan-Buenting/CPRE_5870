@@ -1,0 +1,1 @@
+"work.staged_mac" -debug "typical" -s "staged_mac_dut" 

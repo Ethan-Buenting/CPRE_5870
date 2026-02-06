@@ -1,0 +1,7 @@
+{
+    "input_scale": 20.665663,
+    "zero_point": -11,
+    "data_type": "int8",
+    "num_elements": 256,
+    "source_file": "layer_10_output.bin"
+}

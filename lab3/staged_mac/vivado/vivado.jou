@@ -1,0 +1,88 @@
+#-----------------------------------------------------------
+# Vivado v2020.1 (64-bit)
+# SW Build 2902540 on Wed May 27 19:54:35 MDT 2020
+# IP Build 2902112 on Wed May 27 22:43:36 MDT 2020
+# Start of session at: Mon Oct 20 17:30:24 2025
+# Process ID: 17170
+# Current directory: /home/ethanvc/5870/cpre_5870/lab3/staged_mac/vivado
+# Command line: vivado
+# Log file: /home/ethanvc/5870/cpre_5870/lab3/staged_mac/vivado/vivado.log
+# Journal file: /home/ethanvc/5870/cpre_5870/lab3/staged_mac/vivado/vivado.jou
+#-----------------------------------------------------------
+start_gui
+open_project /home/ethanvc/5870/cpre_5870/lab3/piped_mac/vivado/tc_piped_mac/tc_piped_mac.xpr
+open_project /home/ethanvc/5870/cpre_5870/lab3/staged_mac/vivado/tc_staged_mac/tc_staged_mac.xpr
+update_compile_order -fileset sources_1
+reset_run synth_1
+launch_runs synth_1 -jobs 2
+wait_on_run synth_1
+launch_runs impl_1 -jobs 2
+wait_on_run impl_1
+open_run impl_1
+set_property is_enabled true [get_files  /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/staged_mac_2b.vhd]
+update_compile_order -fileset sources_1
+set_property is_enabled false [get_files  /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/staged_mac_4b.vhd]
+update_compile_order -fileset sources_1
+reset_run synth_1
+launch_runs synth_1 -jobs 2
+wait_on_run synth_1
+launch_runs impl_1 -jobs 2
+wait_on_run impl_1
+refresh_design
+set_property is_enabled true [get_files  /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/staged_mac.vhd]
+update_compile_order -fileset sources_1
+export_ip_user_files -of_objects  [get_files /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/staged_mac_2b.vhd] -no_script -reset -force -quiet
+remove_files  /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/staged_mac_2b.vhd
+reset_run synth_1
+launch_runs synth_1 -jobs 2
+wait_on_run synth_1
+close_design
+launch_runs impl_1 -jobs 2
+wait_on_run impl_1
+open_run impl_1
+close_project
+open_project /home/ethanvc/5870/cpre_5870/lab3/piped_mac/vivado/tc_piped_mac/tc_piped_mac.xpr
+update_compile_order -fileset sources_1
+set_property is_enabled true [get_files  /home/ethanvc/5870/cpre_5870/lab3/piped_mac/hdl/piped_mac.vhd]
+update_compile_order -fileset sources_1
+set_property is_enabled false [get_files  /home/ethanvc/5870/cpre_5870/lab3/piped_mac/hdl/piped_mac_4b.vhd]
+update_compile_order -fileset sources_1
+reset_run synth_1
+launch_runs synth_1 -jobs 2
+wait_on_run synth_1
+launch_runs impl_1 -jobs 2
+wait_on_run impl_1
+open_run impl_1
+close_project
+open_project /home/ethanvc/5870/cpre_5870/lab3/staged_mac/vivado/tc_staged_mac/tc_staged_mac.xpr
+update_compile_order -fileset sources_1
+add_files -norecurse /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/staged_mac_var.vhd
+update_compile_order -fileset sources_1
+set_property is_enabled false [get_files  /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/staged_mac.vhd]
+reset_run synth_1
+launch_runs synth_1 -jobs 2
+wait_on_run synth_1
+export_ip_user_files -of_objects  [get_files /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/staged_mac_4b.vhd] -no_script -reset -force -quiet
+remove_files  /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/staged_mac_4b.vhd
+reset_run synth_1
+launch_runs synth_1 -jobs 2
+wait_on_run synth_1
+reset_run synth_1
+launch_runs synth_1 -jobs 2
+wait_on_run synth_1
+launch_runs impl_1 -jobs 2
+wait_on_run impl_1
+reset_run synth_1
+launch_runs synth_1 -jobs 2
+wait_on_run synth_1
+launch_runs impl_1 -jobs 2
+wait_on_run impl_1
+open_run impl_1
+set_property SOURCE_SET sources_1 [get_filesets sim_1]
+add_files -fileset sim_1 -norecurse /home/ethanvc/5870/cpre_5870/lab3/staged_mac/hdl/02_tb.tcl
+pwd
+source ../hdl/02_tb.tcl
+source ../hdl/02_tb.tcl
+cd ..
+cd hdl
+source 02_tb.tcl

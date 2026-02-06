@@ -1,0 +1,50 @@
+#-----------------------------------------------------------
+# Vivado v2020.1 (64-bit)
+# SW Build 2902540 on Wed May 27 19:54:35 MDT 2020
+# IP Build 2902112 on Wed May 27 22:43:36 MDT 2020
+# Start of session at: Mon Oct 13 10:40:30 2025
+# Process ID: 9420
+# Current directory: /home/buenting/Documents/cpre_5870/lab3/staged_mac/vivado
+# Command line: vivado
+# Log file: /home/buenting/Documents/cpre_5870/lab3/staged_mac/vivado/vivado.log
+# Journal file: /home/buenting/Documents/cpre_5870/lab3/staged_mac/vivado/vivado.jou
+#-----------------------------------------------------------
+start_gui
+source tc_stageed_mac_ip.tcl
+source tc_staged_mac_ip.tcl
+.xpr
+open_project /home/buenting/Documents/cpre_5870/lab3/staged_mac/vivado/tc_staged_mac/tc_staged_mac.xpr
+update_compile_order -fileset sources_1
+open_run synth_1 -name synth_1
+launch_runs impl_1
+wait_on_run impl_1
+open_run impl_1
+current_design synth_1
+set_property OPTIONS.max_paths {1} [get_report_config -of_objects [get_runs impl_1] {impl_1_route_report_timing_summary_0}]
+pwd
+cd ..
+cd hdl
+pwd
+source 02_tb.tcl
+current_design impl_1
+pwd
+cd .. ..
+cd ..
+cd ..
+pwd
+cd piped_mac
+pwd
+cd vivado
+pwd
+source tc_piped_mac_ip.tcl
+update_compile_order -fileset sources_1
+current_project tc_staged_mac
+close_design
+close_design
+close_sim
+close_project
+launch_runs synth_1
+wait_on_run synth_1
+launch_runs impl_1
+wait_on_run impl_1
+open_run impl_1

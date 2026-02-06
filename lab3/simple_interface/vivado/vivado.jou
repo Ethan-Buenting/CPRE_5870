@@ -1,0 +1,89 @@
+#-----------------------------------------------------------
+# Vivado v2020.1 (64-bit)
+# SW Build 2902540 on Wed May 27 19:54:35 MDT 2020
+# IP Build 2902112 on Wed May 27 22:43:36 MDT 2020
+# Start of session at: Mon Oct 20 12:45:52 2025
+# Process ID: 61064
+# Current directory: /home/buenting/Documents/cpre_5870/lab3/simple_interface/vivado
+# Command line: vivado
+# Log file: /home/buenting/Documents/cpre_5870/lab3/simple_interface/vivado/vivado.log
+# Journal file: /home/buenting/Documents/cpre_5870/lab3/simple_interface/vivado/vivado.jou
+#-----------------------------------------------------------
+start_gui
+source simple_interface.tcl
+open_bd_design {/home/buenting/Documents/cpre_5870/lab3/simple_interface/vivado/simple_interface/simple_interface.srcs/sources_1/bd/staged_mac_bd/staged_mac_bd.bd}
+update_compile_order -fileset sources_1
+add_files -norecurse /home/buenting/Documents/cpre_5870/lab3/staged_mac/hdl/staged_mac.vhd
+update_compile_order -fileset sources_1
+create_bd_cell -type module -reference staged_mac staged_mac_0
+startgroup
+create_bd_cell -type ip -vlnv xilinx.com:ip:axis_subset_converter:1.1 axis_subset_converter_0
+endgroup
+set_property -dict [list CONFIG.S_TDATA_NUM_BYTES.VALUE_SRC USER CONFIG.M_TDATA_NUM_BYTES.VALUE_SRC USER] [get_bd_cells axis_subset_converter_0]
+set_property -dict [list CONFIG.S_TDATA_NUM_BYTES {4} CONFIG.M_TDATA_NUM_BYTES {2} CONFIG.TDATA_REMAP {tdata[15:0]}] [get_bd_cells axis_subset_converter_0]
+connect_bd_intf_net [get_bd_intf_pins axi_fifo_mm_s_0/AXI_STR_TXD] [get_bd_intf_pins axis_subset_converter_0/S_AXIS]
+connect_bd_intf_net [get_bd_intf_pins axis_subset_converter_0/M_AXIS] [get_bd_intf_pins staged_mac_0/SD_AXIS]
+apply_bd_automation -rule xilinx.com:bd_rule:clkrst -config { Clk {/processing_system7_0/FCLK_CLK0 (100 MHz)} Freq {100} Ref_Clk0 {} Ref_Clk1 {} Ref_Clk2 {}}  [get_bd_pins axis_subset_converter_0/aclk]
+set_property HDL_ATTRIBUTE.DEBUG true [get_bd_intf_nets {axi_fifo_mm_s_0_AXI_STR_TXD}]
+set_property HDL_ATTRIBUTE.DEBUG true [get_bd_intf_nets {axis_subset_converter_0_M_AXIS}]
+apply_bd_automation -rule xilinx.com:bd_rule:debug -dict [list \
+                                                          [get_bd_intf_nets axis_subset_converter_0_M_AXIS] {AXIS_SIGNALS "Data and Trigger" CLK_SRC "/processing_system7_0/FCLK_CLK0" SYSTEM_ILA "Auto" APC_EN "0" } \
+                                                         ]
+apply_bd_automation -rule xilinx.com:bd_rule:debug -dict [list \
+                                                          [get_bd_intf_nets axi_fifo_mm_s_0_AXI_STR_TXD] {AXIS_SIGNALS "Data and Trigger" CLK_SRC "/processing_system7_0/FCLK_CLK0" SYSTEM_ILA "Auto" APC_EN "0" } \
+                                                         ]
+regenerate_bd_layout
+set_property location {4 1298 151} [get_bd_cells axis_subset_converter_0]
+set_property location {4 1345 160} [get_bd_cells axis_subset_converter_0]
+set_property location {5 1750 179} [get_bd_cells system_ila_0]
+set_property location {4 1412 380} [get_bd_cells system_ila_0]
+set_property location {5 1706 171} [get_bd_cells staged_mac_0]
+set_property location {5 1714 173} [get_bd_cells staged_mac_0]
+set_property location {5 1710 179} [get_bd_cells staged_mac_0]
+set_property location {5 1658 345} [get_bd_cells system_ila_0]
+set_property location {5 1715 49} [get_bd_cells system_ila_0]
+set_property location {5 1704 -38} [get_bd_cells system_ila_0]
+set_property location {5 1701 177} [get_bd_cells staged_mac_0]
+set_property location {5 1717 26} [get_bd_cells system_ila_0]
+make_wrapper -files [get_files /home/buenting/Documents/cpre_5870/lab3/simple_interface/vivado/simple_interface/simple_interface.srcs/sources_1/bd/staged_mac_bd/staged_mac_bd.bd] -top
+add_files -norecurse /home/buenting/Documents/cpre_5870/lab3/simple_interface/vivado/simple_interface/simple_interface.srcs/sources_1/bd/staged_mac_bd/hdl/staged_mac_bd_wrapper.v
+startgroup
+endgroup
+update_compile_order -fileset sources_1
+update_compile_order -fileset sources_1
+launch_runs impl_1 -to_step write_bitstream -jobs 10
+wait_on_run impl_1
+open_run impl_1
+open_bd_design {/home/buenting/Documents/cpre_5870/lab3/simple_interface/vivado/simple_interface/simple_interface.srcs/sources_1/bd/staged_mac_bd/staged_mac_bd.bd}
+connect_bd_intf_net [get_bd_intf_pins staged_mac_0/MO_AXIS] [get_bd_intf_pins axi_fifo_mm_s_0/AXI_STR_RXD]
+save_bd_design
+reset_run synth_1
+launch_runs impl_1 -to_step write_bitstream -jobs 10
+wait_on_run impl_1
+reset_run synth_1
+reset_run staged_mac_bd_system_ila_0_0_synth_1
+reset_run staged_mac_bd_axis_subset_converter_0_0_synth_1
+reset_run staged_mac_bd_axi_fifo_mm_s_0_0_synth_1
+startgroup
+set_property HDL_ATTRIBUTE.DEBUG false [get_bd_intf_nets { axi_fifo_mm_s_0_AXI_STR_TXD } ]
+disconnect_bd_intf_net [get_bd_intf_net axi_fifo_mm_s_0_AXI_STR_TXD] [get_bd_intf_pins system_ila_0/SLOT_1_AXIS]
+apply_bd_automation -rule xilinx.com:bd_rule:resize [get_bd_cells system_ila_0]
+endgroup
+set_property HDL_ATTRIBUTE.DEBUG true [get_bd_intf_nets {staged_mac_0_MO_AXIS}]
+apply_bd_automation -rule xilinx.com:bd_rule:debug -dict [list \
+                                                          [get_bd_intf_nets staged_mac_0_MO_AXIS] {AXIS_SIGNALS "Data and Trigger" CLK_SRC "/processing_system7_0/FCLK_CLK0" SYSTEM_ILA "Auto" APC_EN "0" } \
+                                                         ]
+set_property location {5 1566 -150} [get_bd_cells system_ila_0]
+save_bd_design
+launch_runs impl_1 -to_step write_bitstream -jobs 10
+wait_on_run impl_1
+reset_run synth_1
+reset_run staged_mac_bd_system_ila_0_0_synth_1
+reset_run staged_mac_bd_axi_fifo_mm_s_0_0_synth_1
+make_wrapper -files [get_files /home/buenting/Documents/cpre_5870/lab3/simple_interface/vivado/simple_interface/simple_interface.srcs/sources_1/bd/staged_mac_bd/staged_mac_bd.bd] -top
+launch_runs impl_1 -to_step write_bitstream -jobs 10
+wait_on_run impl_1
+set_property pfm_name {} [get_files -all {/home/buenting/Documents/cpre_5870/lab3/simple_interface/vivado/simple_interface/simple_interface.srcs/sources_1/bd/staged_mac_bd/staged_mac_bd.bd}]
+write_hw_platform -fixed -include_bit -force -file /home/buenting/Documents/cpre_5870/lab3/simple_interface/vivado/simple_interface/staged_mac_bd_wrapper.xsa
+launch_simulation
+source staged_mac_bd_wrapper.tcl
